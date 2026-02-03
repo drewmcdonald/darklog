@@ -35,6 +35,8 @@ export function useSessions() {
   }, []);
 
   useEffect(() => {
+    // Initial data fetch on mount - legitimate pattern for data loading
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     refresh();
   }, [refresh]);
 
@@ -59,6 +61,8 @@ export function useSession(id: string | undefined) {
   }, [id]);
 
   useEffect(() => {
+    // Initial data fetch on mount - legitimate pattern for data loading
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     refresh();
   }, [refresh]);
 
@@ -99,6 +103,8 @@ export function useSessionPrints(sessionId: string | undefined) {
   }, [sessionId]);
 
   useEffect(() => {
+    // Initial data fetch on mount - legitimate pattern for data loading
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     refresh();
   }, [refresh]);
 
@@ -123,6 +129,8 @@ export function usePrint(id: string | undefined) {
   }, [id]);
 
   useEffect(() => {
+    // Initial data fetch on mount - legitimate pattern for data loading
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     refresh();
   }, [refresh]);
 

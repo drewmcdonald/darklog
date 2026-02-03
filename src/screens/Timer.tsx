@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react';
-import { useApp } from '../context/AppContext';
+import { useApp } from '../context';
 import { useSession, usePrint, useAppSettings } from '../hooks';
 import { useTimer } from '../hooks/useTimer';
 import { Button, TimerDisplay, ProgressBar, SessionContext } from '../components';

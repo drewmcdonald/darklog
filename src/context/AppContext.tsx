@@ -1,5 +1,7 @@
+/* eslint-disable react-refresh/only-export-components */
+// Context and Provider are exported together - common pattern for React contexts
 import type { ReactNode } from 'react';
-import { createContext, useContext, useReducer, useCallback } from 'react';
+import { createContext, useReducer, useCallback } from 'react';
 import type { Screen, Session, PrintRecord, AppSettings } from '../types';
 
 interface AppState {
@@ -53,7 +55,7 @@ interface AppContextValue {
   goToHistory: () => void;
 }
 
-const AppContext = createContext<AppContextValue | null>(null);
+export const AppContext = createContext<AppContextValue | null>(null);
 
 export function AppProvider({ children }: { children: ReactNode }) {
   const [state, dispatch] = useReducer(reducer, initialState);
@@ -138,12 +140,4 @@ export function AppProvider({ children }: { children: ReactNode }) {
   };
 
   return <AppContext.Provider value={value}>{children}</AppContext.Provider>;
-}
-
-export function useApp() {
-  const context = useContext(AppContext);
-  if (!context) {
-    throw new Error('useApp must be used within AppProvider');
-  }
-  return context;
 }

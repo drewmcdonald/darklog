@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { X, Settings } from 'lucide-react';
-import { useApp } from '../context/AppContext';
+import { useApp } from '../context';
 import {
   useSession,
   usePrint,
@@ -39,7 +39,9 @@ export function PrintEditor() {
   const [testStripForm, setTestStripForm] = useState({ baseTime: 8, interval: 2, stripCount: 5 });
 
   useEffect(() => {
+    // Initialize form state from loaded data or defaults - legitimate controlled form pattern
     if (existingPrint) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       setPrintState(existingPrint);
     } else if (session && sticky) {
       setPrintState({

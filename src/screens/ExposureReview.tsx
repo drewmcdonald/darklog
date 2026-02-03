@@ -1,4 +1,4 @@
-import { useApp } from '../context/AppContext';
+import { useApp } from '../context';
 import { useSession, usePrint } from '../hooks';
 import { Header, BackButton, Button, SessionContext } from '../components';
 

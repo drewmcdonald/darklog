@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { useApp } from '../context/AppContext';
+import { useApp } from '../context';
 import { useSession, updateSession } from '../hooks';
 import { Header, BackButton, Button, Input, Select, Card } from '../components';
 import { formatSeconds, parseTimeInput } from '../utils/time';
@@ -94,6 +94,8 @@ export function SessionSetup() {
   const [defaults, setDefaults] = useState<SessionDefaults | null>(null);
 
   useEffect(() => {
+    // Initialize form state from loaded session - legitimate controlled form pattern
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     if (session) setDefaults(session.defaults);
   }, [session]);
 

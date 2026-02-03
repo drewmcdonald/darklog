@@ -1,4 +1,4 @@
-import { useApp } from '../context/AppContext';
+import { useApp } from '../context';
 import { useAppSettings } from '../hooks';
 import { Header, BackButton, Input, Card } from '../components';
 

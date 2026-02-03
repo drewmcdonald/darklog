@@ -1,4 +1,4 @@
-import { useApp } from '../context/AppContext';
+import { useApp } from '../context';
 import { useSessions, useSessionPrints, deleteSession, deletePrint } from '../hooks';
 import { Header, BackButton, Card, IconButton } from '../components';
 import { formatFullDate } from '../utils/time';

@@ -1,6 +1,6 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo } from 'react';
 import { BookOpen, Settings } from 'lucide-react';
-import { useApp } from '../context/AppContext';
+import { useApp } from '../context';
 import { useSessions, createSession, useSessionPrints } from '../hooks';
 import { Header, IconButton, Button, Card } from '../components';
 import { formatDate } from '../utils/time';
@@ -27,9 +27,7 @@ function SessionCard({
       onClick={onClick}
     >
       <div className="flex flex-col gap-1">
-        <div className="text-lg font-medium">
-          {isToday ? 'Today' : formatDate(session.date)}
-        </div>
+        <div className="text-lg font-medium">{isToday ? 'Today' : formatDate(session.date)}</div>
         <div className="text-sm text-text-secondary">
           {prints.length} print{prints.length !== 1 ? 's' : ''}
           {session.defaults.paper.name && ` · ${session.defaults.paper.name}`}
@@ -51,13 +49,7 @@ function SessionCard({
   );
 }
 
-function PastSessionCard({
-  session,
-  onClick,
-}: {
-  session: Session;
-  onClick: () => void;
-}) {
+function PastSessionCard({ session, onClick }: { session: Session; onClick: () => void }) {
   const { prints } = useSessionPrints(session.id);
 
   return (
@@ -75,17 +67,17 @@ export function Home() {
   const { state, goToSettings, goToHistory, goToSessionSetup, goToPrintEditor, setSession } =
     useApp();
   const { sessions, loading, refresh: refreshSessions } = useSessions();
-  const [todaysSession, setTodaysSession] = useState<Session | null>(null);
 
   const today = dateString();
 
+  // Derive today's session from sessions list
+  const todaysSession = useMemo(
+    () => sessions.find(s => s.date === today) ?? null,
+    [sessions, today]
+  );
+
   // Fetch prints for today's session
   const { prints: todaysPrints, refresh: refreshPrints } = useSessionPrints(todaysSession?.id);
-
-  useEffect(() => {
-    const found = sessions.find(s => s.date === today);
-    setTodaysSession(found ?? null);
-  }, [sessions, today]);
 
   // Refresh data when returning to home screen
   useEffect(() => {

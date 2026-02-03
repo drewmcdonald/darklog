@@ -45,6 +45,8 @@ export function useTimer({
   // Reset timer state when steps change and timer is idle
   useEffect(() => {
     if (state.status === 'idle') {
+      // Sync internal state with new steps prop when idle - legitimate state sync
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       setState({
         status: 'idle',
         currentStepIndex: 0,

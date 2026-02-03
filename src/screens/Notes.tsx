@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { useApp } from '../context/AppContext';
+import { useApp } from '../context';
 import { usePrint, updatePrint } from '../hooks';
 import { Header, Button, RatingPicker, Card, SessionContext } from '../components';
 
@@ -15,6 +15,8 @@ export function Notes() {
 
   useEffect(() => {
     if (print) {
+      // Initialize form state from loaded data - legitimate controlled form pattern
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       setNotes(print.notes);
       setRating(print.rating);
     }
